@@ -306,7 +306,7 @@ public class AdminMemberDao {
 	}
 	
 	/**
-	 * 관리자의 password를 update 한다.
+	 * 관리자의 password를 암호화해서 update 한다.
 	 * @param a_m_id
 	 * @param newPassword
 	 * @return
