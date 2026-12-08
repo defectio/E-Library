@@ -25,7 +25,7 @@ public class BookController {
 	UploadFileService uploadFileService;
 	
 	/**
-	 * 도서 등록 양식 form 페이지를 리턴한다.
+	 * 도서 등록 form 페이지를 리턴한다.
 	 * @return
 	 */
 	@GetMapping("/registerBookForm")
@@ -34,8 +34,7 @@ public class BookController {
 	}
 	
 	/**
-	 * 작성한 도서 등록 form에 맞게 도서 정보를 DB애 저장한다.
-	 *  
+	 * 작성한 도서 등록 form에 맞게 도서 정보를 DB에 저장한다.
 	 * @param book
 	 * @param file
 	 * @return
@@ -44,7 +43,7 @@ public class BookController {
 	public String registerBookConfirm(BookVo book, @RequestParam("file") MultipartFile file) {
 		String savedFileName = uploadFileService.upload(file);
 		if (savedFileName != null) {  // 파일 저장 성공
-			// 서버에 저장된 파일 이름(uuid적용)을 b_thumbnail에 저장한다.
+			// 서버에 저장된 파일이름(uuid적용)을 b_thumbnail에 저장한다.
 			book.setB_thumbnail(savedFileName);
 			
 			int result = bookService.registerBookConfirm(book);

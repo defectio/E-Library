@@ -22,7 +22,8 @@ public class UploadFileService {
 		String fileOriName = file.getOriginalFilename();  // 파일이름
 		String fileExtension = 
 				fileOriName.substring(fileOriName.lastIndexOf("."), fileOriName.length());  // 확장자
-		String uploadDir = "C:\\library\\upload\\";  // 서버에 파일이 저장되는 위치 지정
+//		String uploadDir = "C:\\library\\upload\\";  // 서버에 파일이 저장되는 위치 지정
+		String uploadDir = "/Users/bitjin/Documents/library/upload/";  // 서버에 파일이 저장되는 위치 지정
 
 		/**
 		 *   - UUID 클래스를 통해서 유일한 식별자를 얻는다.
@@ -34,7 +35,8 @@ public class UploadFileService {
 		String uniqueName = uuid.toString().replaceAll("-", "");
 		
 		// 서버에 저장되는 파일 객체를 생성
-		File saveFile = new File(uploadDir + "\\" + uniqueName + fileExtension);
+//		File saveFile = new File(uploadDir + "\\" + uniqueName + fileExtension);
+		File saveFile = new File(uploadDir + uniqueName + fileExtension);
 
 		// 디렉터리 생성
 		if (!saveFile.exists()) {
